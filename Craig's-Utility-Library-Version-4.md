@@ -1,0 +1,11 @@
+Craig's Utility Library is divided into a number of namespaces:
+* [[Configuration|Configuration Namespace]]
+* [[DataTypes|DataTypes Namespace]]
+* [[IO|IO Namespace]]
+* [[IoC|IoC Namespace]]
+* [[Media|Media Namespace]]
+* [[ORM|ORM Namespace]]
+* [[Profiler|Profiler Namespace]]
+* [[Random|Random Namespace]]
+* [[Validation|Validation Namespace]]
+* [[Web|Web Namespace]]
