@@ -14,6 +14,7 @@ You can ask here using the issue system or over at [Codeplex's](http://cul.codep
 
 ## Resources
 Function/class level documentation can either be generated from the code or downloaded through NuGet:
+
 Install-Package CraigsUtilityLibrary-Documentation
 
 ## Contributors
