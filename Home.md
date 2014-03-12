@@ -1,6 +1,6 @@
 This repository actually contains two projects currently:
 
-* [[Craig's Utility Library|Craig's Utility Library Version 4]]
+* [[Craig's Utility Library|Craig's Utility Library]]
 * [[Ironman Framework|Ironman Framework]]
 
 Craig's Utility Library is a lower level utility library. It's a bit more generic and designed for every day development. It can be used in windows apps, web apps, etc.  But if you're running a windows app, it will currently bring in system.web. I'm trying to figure out how to break that portion out currently along with how to make it into a portable library. Which also means that if you're trying to run it in a Silverlight app, windows store app, or anything like that it's probably not going to work currently (for instance the file system uses FileInfo currently to get the various file information which doesn't work on certain platforms).
