@@ -36,4 +36,4 @@ This defines a config file using JSON that is located at Test.config. In order t
 
 `dynamic ExampleObj = Utilities.Configuration.ConfigurationManager.Get<TestClass>("Test1");`
 
-This loads the TestClass object with the associated name Test1 (or the class we created above). We can then set the properties A and B or add properties on the fly. Then when you call Save, it will save the object. Load, well, loads the object again from disk. Not that the example above already has the file loaded.
+This loads the TestClass object with the associated name Test1 (or the class we created above). We can then set the properties A and B or add properties on the fly. Then when you call Save, it will save the object. Load, well, loads the object again from disk. Note that the example above already has the file loaded.
