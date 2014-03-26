@@ -107,3 +107,29 @@ ToString:
     new Exception("Example message").ToString("Error occurred within the application:");
 
 The above outputs a string version of the Exception. It includes the exception message, type, data, stack trace, source, target site, etc. Useful mostly for logging purposes.
+
+**Generic Object Extensions**
+
+Chain:
+
+    MyObject.Chain(x=>x.Function(),100);    //This check if MyObject is null, if it is not it runs the Func/Action provided. If it is, it returns the default value supplied.
+
+Execute:
+
+    new Func<int>(()=>5).Execute();   //This will attempt to run the Func multiple times. Really only useful when you expect the Func may fail.
+
+Check:
+
+    Object.Check(new ClassType());    //This checks if the object is null and if it is, returns the default value provided.
+
+You may also specify a predicate to check against the object instead of the default of checking if it is null.
+
+Is:
+
+    bool Result=5.Is(x=>x>5);    //Check the value against the predicate, returning the result.
+    bool Result=5.Is(5);         //Checks if the value is equal to the object specified.
+
+Times:
+
+    IEnumerable<string> Result=10.Times(x=>x.ToString());    //This will run the Func 10 times, outputting the numbers 1 through 10 as strings
+
