@@ -133,3 +133,113 @@ Times:
 
     IEnumerable<string> Result=10.Times(x=>x.ToString());    //This will run the Func 10 times, outputting the numbers 1 through 10 as strings
 
+**ICollection Extensions**
+
+Add:
+
+    List<int> ExampleList=new List<int>().Add(new int[]{1,2,3,4,5});    //This would add 1 through 5 to the list
+
+AddAndReturn:
+
+    List<int> ExampleList=new List<int>();
+    int ItemAdded=ExampleList.AddAndReturn(10);    //Adds 10 to the list and returns that value
+
+AddIf:
+
+    List<int> ExampleList=new List<int>();
+    ExampleList.AddIf(x=>x>5,2,5,6,10);    //This would add the values 6 and 10 to the list but not 5 or 2 as they don't pass the predicate specified
+
+AddIfUnique:
+
+    List<int> ExampleList=new List<int>();
+    ExampleList.AddIfUnique(1,2,2,3);    //This would add 1,2,3 to the list. The second 2 would not be added as it is already in the list
+
+Remove:
+
+    List<int> ExampleList=new List<int>();
+    ExampleList.Remove(x=>x<2);    //This would remove all values that are less than 2 from the list
+
+**IComparable Extensions**
+
+Between:
+
+    5.Between(1,10);   //This would return true as it is between 1 and 10
+    1.Between(1,10);   //This would also return true as it the limits are inclusive
+
+Clamp:
+
+    10.Clamp(1,5);    //This would return 5 for the value as 10 is outside the bounds specified
+
+Max/Min:
+
+    10.Max(5);    //This would return 10 as it is greater than 5
+    10.Min(5);    //This would return 5 as it is less than 10
+
+**IDictionary Extensions**
+
+GetValue:
+
+    Dictionary<string,string> ExampleDictionary=new Dictionary<string,string>();
+    string Value=ExampleDictionary.GetValue("ExampleKey","Default Value");    //This safely gets the value from the dictionary using the key specified and if it is not found, returns the default value specified
+
+SetValue:
+
+    Dictionary<string,string> ExampleDictionary=new Dictionary<string,string>();
+    ExampleDictionary.SetValue("ExampleKey","Value to set");    //This safely sets the value for the dictionary using the key specified
+
+Sort:
+
+    Dictionary<string,string> ExampleDictionary=new Dictionary<string,string>();
+    IDictionary<string,string> SortedDictionary=ExampleDictionary.Sort();    //This sorts the dictionary based on the key value. A Func can be sent in to specify what should be used to set the sorting
+
+**IEnumerable Extensions**
+
+Concat:
+
+    IEnumerable<int> Result=new List<int>().Concat(new int[]{1,2,3},new int[]{4,5,6},new int[]{7,8,9}); //The resulting list would contain the values 1 through 9
+
+Distinct:
+
+    IEnumerable<int> Result=new int[]{1,2,3,4,5,1,2,3}.Distinct((x,y)=>x!=y);  //This would actually return a list containing {1,1} as the predicate is actually doing inequality instead of equality
+
+ElementsBetween:
+
+    IEnumerable<int> Result=new int[]{1,2,3,4,5,6,7,8,9}.ElementsBetween(5,8);  //This would return {6,7,8,9} as it is returning values between index 5 and index 8
+
+For:
+
+    IEnumerable<int> Result=new int[]{1,2,3,4,5,6,7,8,9}.For(0,5,x=>x+1);  //This will return {2,3,4,5,6,7,7,8,9} as it runs the function specified for the first 6 items
+
+ForEach:
+
+    IEnumerable<int> Result=new int[]{1,2,3,4,5,6,7,8,9}.ForEach(x=>x+1);  //This will return {2,3,4,5,6,7,8,9,10} as it runs the function on each item and returns the result
+
+Last:
+
+    IEnumerable<int> Result=new int[]{1,2,3,4,5,6,7,8,9}.Last(3);  //This will return {7,8,9}
+
+PositionOf:
+
+    int Result=new int[]{1,2,3,4,5,6,7,8,9}.PositionOf(6);    //This will return 5
+
+Remove:
+
+    IEnumerable<int> Result=new int[]{1,2,3,4,5,6,7,8,9}.Remove(x=>x>6);    //This will return {1,2,3,4,5,6}
+
+ToArray:
+
+    string[] Result=new int[]{1,2,3,4,5,6,7,8,9}.ToArray(x=>x.ToString());    //This will return {"1","2","3","4","5","6","7","8","9"}
+
+To:
+
+    DataTable Result=new ExampleClass[]{new ExampleClass(),new ExampleClass(),new ExampleClass()}.To("Property1","Property2","Property3");  //This will return a DataTable containing 3 rows (one for each object) using the columns, Property1, Property2, and Property3 which will contain the value of the properties that match on the objects.
+
+ToList:
+
+    List<string> Result=new int[]{1,2,3,4,5,6,7,8,9}.ToList(x=>x.ToString());    //This will return {"1","2","3","4","5","6","7","8","9"}
+
+ToString:
+
+    string Result=new int[]{1,2,3,4,5,6,7,8,9}.ToString(x=>x.ToString(),"|");    //This will return "1|2|3|4|5|6|7|8|9"
+
+**Math Extensions**
