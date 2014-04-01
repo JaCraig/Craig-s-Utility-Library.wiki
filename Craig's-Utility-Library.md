@@ -11,6 +11,7 @@ Upgrading to 3.4 to 4.0 is not always a simple task depending on which portions 
 * [[Web|Web Namespace]]
 
 You can download them individual from NuGet using the following commands:
+
 **Entire library (with command from package manager console):**
 * Craig's Utility Library: Install-Package CraigsUtilityLibrary
 
