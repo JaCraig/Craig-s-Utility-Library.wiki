@@ -243,3 +243,51 @@ ToString:
     string Result=new int[]{1,2,3,4,5,6,7,8,9}.ToString(x=>x.ToString(),"|");    //This will return "1|2|3|4|5|6|7|8|9"
 
 **Math Extensions**
+
+Absolute:
+
+    -5.Absolute();    //This will return 5
+
+Exp:
+
+    5.Exp(5);    //Returns the exponential value (742.065796)
+
+Factorial:
+
+    8.Factorial();    //Returns the factorial value (40320)
+
+GreatestCommonDenominator:
+
+    9.GreatestCommonDenominator(12);    //Returns the greatest common denominator for 9 and 12 (3)
+
+Log:
+
+    5.Log();    //Returns the log value (0.698970004)
+
+Median:
+
+    new int[] { 9, 11, 10 }.Median();    //This returns 10 as that is the median
+
+Mode:
+
+    new int[] { 5, 2, 20, 5, 20, 8, 9, 20, 10 }.Mode();  //This returns 20 as it is the mode
+
+Pow:
+
+    4.Pow(4);    //This returns 256
+
+Round:
+
+    4.0124.Round(3);    //This will return 4.012
+
+StandardDeviation:
+
+    new double[] { 5, 4, 2, 4, 7, 9, 1, 2, 0 };   //This returns a value between 2.73 and 2.74
+
+Sqrt:
+
+    4.Sqrt();    // This returns 2
+
+Variance:
+
+    new double[] { 5, 4, 2, 4, 7, 9, 1, 2, 0 }.Variance();    //This returns between 7.5 and 7.6
