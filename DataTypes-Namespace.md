@@ -194,6 +194,10 @@ Sort:
 
 **IEnumerable Extensions**
 
+Permute:
+
+    ListMapping<int,int> Result=new int[]{1,2,3,4,5,1,2,3}.Permute();    //This finds all permutations of the list
+
 Concat:
 
     IEnumerable<int> Result=new List<int>().Concat(new int[]{1,2,3},new int[]{4,5,6},new int[]{7,8,9}); //The resulting list would contain the values 1 through 9
@@ -291,3 +295,33 @@ Sqrt:
 Variance:
 
     new double[] { 5, 4, 2, 4, 7, 9, 1, 2, 0 }.Variance();    //This returns between 7.5 and 7.6
+
+**Predicate Extensions**
+
+AddToSet:
+
+    Predicate<T> Result=new Predicate<int>(x=>x>5).AddToSet(0);  //The new predicate checks if the value is above 5 or 0.
+
+CartesianProduct:
+
+    Func<int,int,bool> Result=new Predicate<int>(x=>x>5).CartesianProduct(new Predicate<int>(x=>x<-5));    //This returns a func that checks if value 1 is above 5 and value 2 is below -5
+
+Difference:
+
+    Predicate<int> Result=new Predicate<int>(x=>x>5).Difference(new Predicate<int>(x=>x<10));    //This returns a predicate that is true for items 10 or above.
+
+Intersect:
+
+    Predicate<int> Result=new Predicate<int>(x=>x>5).Intersect(new Predicate<int>(x=>x<10));    //This returns a predicate that is true for values between 5 and 10
+
+RelativeComplement:
+
+    Predicate<int> Result=new Predicate<int>(x=>x>5).RelativeComplement(new Predicate<int>(x=>x==6));    //This returns a predicate that is true for values above 5 except for 6
+
+RemoveFromSet:
+
+    Predicate<int> Result=new Predicate<int>(x=>x>5).RemoveFromSet(10);    //Returns a predicate that is true for values above 5 except 10
+
+Union:
+
+    Predicate<int> Result=new Predicate<int>(x=>x>5).Union(new Predicate<int>(x=>x<5));    //Returns a predicate that is true for all values except 5
