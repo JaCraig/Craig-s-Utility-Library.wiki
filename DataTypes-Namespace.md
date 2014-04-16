@@ -325,3 +325,76 @@ RemoveFromSet:
 Union:
 
     Predicate<int> Result=new Predicate<int>(x=>x>5).Union(new Predicate<int>(x=>x<5));    //Returns a predicate that is true for all values except 5
+
+**Process Extensions**
+
+KillProcessAsync:
+
+    Process.GetProcesses().KillProcessAsync();    //Don't run this but it kills all processes that you give it.
+
+GetInformation:
+
+    string ProcessInfo=Process.GetProcesses().GetInformation();    //Exports process information as a string
+
+**Reflection Oriented Extensions**
+
+Attribute:
+
+    MyAttribute Result=typeof(MyClass).Attribute<MyAttribute>();    //Gets the first attribute of the type specified associated with the MyClass type
+
+Attributes:
+
+    IEnumerable<MyAttribute> Result=typeof(MyClass).Attributes<MyAttribute>();    //Gets all attributes of the type specified associated with the MyClass type
+
+Call:
+
+    object Value=new MyClass();
+    string Result=Value.Call("ToString");    //Calls the ToString method on Value and returns the result
+
+Create:
+
+    MyClass Result=typeof(MyClass).Create();    //Creates an object of the type specified
+
+GetName:
+
+    string TypeName=typeof(IEnumerable<MyClass>).GetName();    //Gets the proper C# name of the class, including namespace information.
+
+HasDefaultConstructor:
+
+    bool Result=typeof(MyClass).HasDefaultConstructor();    //Determines if the class has a default constructor and returns true if it does, false otherwise
+
+Is:
+
+    bool Result=typeof(MyClass).Is<IMyInterface>();    //Determines if the Type inherits from IMyInterface
+    bool Result=new MyClass().Is<IMyInterface>();    //Determines if the class inherits from IMyInterface
+
+Load:
+
+    Assembly Result=AssemblyName.GetAssemblyName("DLL_Location.dll").Load();    //Loads the assembly into the current domain and returns the assembly
+
+LoadAssemblies:
+
+    IEnumerable<Assembly> Result=new DirectoryInfo("Location").LoadAssemblies();    //Loads all DLLs found in the directory
+
+MarkedWith:
+
+    IEnumerable<Type> Result=new Type[]{typeof(MyClass1),typeof(MyClass2),typeof(MyClass3)}.MarkedWith<MyAttribute>();    //Determines which of the types are marked with a specified attribute
+
+Objects:
+
+    IEnumerable<IMyInterface> Result=AppDomain.CurrentDomain.GetAssemblies().Objects<IMyInterface>();  //Gets all classes from the currently loaded assemblies that inherit from IMyInterface and creates an instance of them.
+
+Types:
+
+    IEnumerable<Type> Result=AppDomain.CurrentDomain.GetAssemblies().Types<IMyInterface>();  //Gets all classes from the currently loaded assemblies that inherit from IMyInterface and returns their types.
+
+**Stream Extensions**
+
+ReadAllBinary:
+
+    byte[] Result=new MemoryStream().ReadAllBinary();  //Gets everything from the stream and returns it as a byte array.
+
+ReadAll:
+
+    string Result=new MemoryStream().ReadAll();  //Gets everything from the stream and returns it as a string
+
