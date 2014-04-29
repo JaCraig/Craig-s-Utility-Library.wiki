@@ -398,3 +398,145 @@ ReadAll:
 
     string Result=new MemoryStream().ReadAll();  //Gets everything from the stream and returns it as a string
 
+**String Extensions**
+
+Note that most of the string extensions will allow you to specify the CultureInfo that you would like to use. By default most of them use CultureInfo.Current.
+
+AppendLineFormat:
+
+    new StringBuilder().AppendLineFormat("This is test number {0}", 1);   //Adds a line saying "This is test number 1"
+
+Center:
+
+    "Example".Center(11,"*");   //This would return "**Example**"
+
+Encode:
+
+    "ExampleText".Encode(Encoding.ASCII,Encoding.UTF32);  //This converts the string from ASCII to UTF32.
+
+FromBase64:
+
+    string Result="QVNERg==".FromBase64(Encoding.ASCII);  //This returns "ASDF"
+    byte[] Result="QVNERg==".FromBase64();  //This converts the base64 string to a byte array
+
+Is:
+
+    "\u25EF\u25EF\u25EF".Is(StringCompare.Unicode);   //This checks if the string is unicode
+    "4408041234567893".Is(StringCompare.CreditCard);  //Checks if the number is a valid credit card number
+    "debit card".Is("bad credit",StringCompare.Anagram);  //Checks if the strings are anagrams of each other
+
+Keep:
+
+    "The brown fox is awesome. But the blue fox is not".Keep("fox");  //Does a regex check and only keeps the matches from the string. In this case it returns "foxfox"
+    "Example number 1".Keep(StringFilter.Alpha);  //This only keeps alpha characters. So it returns "Example number "
+    "Example number 1".Keep(StringFilter.Numeric);  //This keeps only the numeric characters. So it returns "1"
+    "Example number 1".Keep(StringFilter.Alpha|StringFilter.Numeric);  //This keeps both the alpha and numeric characters, thus returning the original string
+
+Left:
+
+    "This is an example".Left(4);  //This returns the first 4 characters in the string "This"
+
+LevenshteinDistance:
+
+    "Test".LevenshteinDistance("Testing");  //This would return 3 as there are only 3 letters that are different
+
+MaskLeft:
+
+    "This is an example".MaskLeft(4,"*");  //This would mask the first 4 characters in the string. "**** is an example"
+
+MaskRight:
+
+    "This is an example".MaskRight(4,"*");  //This would mask the last 4 characters in the string. "This is an exa****"
+
+NumberTimesOccurs:
+
+    "The brown fox is awesome. But the blue fox is not".NumberTimesOccurs("is");  //This counts the number of times that the regex specified occurs in the string. In this case, 2.
+
+Pluralize:
+
+    "child".Pluralize();  //This pluralizes the string. So in this case it returns "children"
+
+Remove:
+
+    "The brown fox is awesome. But the blue fox is not".Remove("fox");  //Does a regex check and removes the matches from the string. In this case it returns "The brown  is awesome. But the blue  is not."
+    "Example number 1".Remove(StringFilter.Alpha);  //This removes the alpha characters. So it returns "1"
+    "Example number 1".Remove(StringFilter.Numeric);  //This removes the numeric characters. So it returns "Example number "
+    "Example number 1".Remove(StringFilter.Alpha|StringFilter.Numeric);  //This removes both the alpha and numeric characters, thus returning an empty string.
+
+Replace:
+
+    "This  is      a test.".Replace(StringFilter.ExtraSpaces, " ");  //This removes the extra spaces from the string and returns "This is a test."
+
+Reverse:
+
+    " this is a test".Reverse();  //This reverses the string and would return "tset a si siht "
+
+Right:
+
+    "This is an example".Right(7);  //This returns the last 7 characters in the string. So this returns "example"
+
+Singularize:
+
+    "children".Singularize();  //This singularizes the string. This example would return "child"
+
+StripLeft:
+
+    "{{{{{ASDF}}}}}}".StripLeft("{A");  //This strips out all characters that are found in the characters specified until a character not specified is found. In this case it strips out the '{' and 'A' characters. Thus returning "SDF}}}}}}".
+
+StripRight:
+
+    "{{{{{ASDF}}}}}}".StripRight("}F");  //This strips out all characters that are found in the characters specified until a character not specified is found, starting from the right. In this case it strips out the '}' and 'F' characters. Thus returning "{{{{{ASD".
+
+ToByteArray:
+
+    "This is an example".ToByteArray();  //This would convert the string to a byte array.
+
+ToString:
+
+    "This is an example".ToString(Base64FormattingOptions.None);  //This converts the string to a Base64 string using the Base64FormattingOptions.None setting.
+    "this is an example".ToString(StringCase.FirstCharacterUpperCase);  //This would change the string, capitalizing the first character in the string. Thus returning "This is an example".
+    "this is an example".ToString(StringCase.TitleCase);  //This would change the string, changing it to title case. Thus returning "This is an Example".
+    "5555555555".ToString("(###)###-####");  //This formats the string, returning it based on the format specified (# are numbers, @ are alpha characters). This would return (555)555-5555.
+    "<A>{A}</A><B>{B}</B><C>{C}</C>".ToString(new MyClass());  //This takes the properties from the object sent in and replaces the corresponding name between '{' and '}' (you can change these) with the value from the property.
+    "This is an example".ToString(new KeyValuePair("This","That"),new KeyValuePair("is","was"));  //This replaces a series of items within the string based on the KeyValuePairs specified. In the example, it returns "That was an example".
+
+**TimeSpan Extensions**
+
+DaysRemainder:
+
+    (new DateTime(2011, 12, 1) - new DateTime(1977, 1, 1)).DaysRemainder();  //This returns the number of days after taking out the months and years from the TimeSpan. This example returns 0.
+
+Months:
+
+    (new DateTime(2011, 12, 1) - new DateTime(1977, 1, 1)).Months();  //This returns the number of months within the TimeSpan minus the years. The above returns 11.
+
+Years:
+
+    (new DateTime(2011, 12, 1) - new DateTime(1977, 1, 1)).Years();  //This returns the number of years within the TimeSpan. This example returns 34.
+
+ToStringFull:
+
+    (new DateTime(2011, 12, 1) - new DateTime(1977, 1, 1)).ToStringFull();  //This returns the TimeSpan as a nice string. This example returns "34 years, 11 months".
+
+Average:
+
+    new TimeSpan[] { new TimeSpan(10), new TimeSpan(30) }.Average();  //This averages the TimeSpans and returns a new TimeSpan with the average of the list. The example would return new TimeSpan(20).
+
+**Type Conversion Extensions**
+
+To:
+
+This extension is very powerful and lets you basically convert any type to really any other type. It does this by first checking if there is a direct conversion available using the built in data conversion system. If one does not exist, it creates a new instance of the desired type and copies properties over that match using the built in data mapper system. Both the data mapper and data conversion systems can be tied into and new mappings/conversions added as they are needed.
+
+    new DataTable().To(()=>new MyClass());  //This converts a DataTable to a list of objects. It also allows you to define how each of those objects are created.
+    int Value="5".To(0);  //This is a very generic extension that will convert from almost any type to almost any other type. For example the above would convert the string 5.
+    MyClass2 Result=new MyClass().To();  //This will attempt to see if MyClass can be converted to a MyClass2. If not, it will create a new MyClass2 and copy over properties that match.
+
+**Value Type Extensions**
+
+ToString:
+
+    new byte[]{50,50,50}.ToString(Base64FormattingOptions.None);  //This converts the byte array to a Base64 string using the options specified.
+    new byte[]{50,50,50}.ToString(Encoding.ASCII);  //This converts the byte array to a string using the encoding specified.
+
+There are more extension methods that I did not list above. Also as time goes on, I'm sure that more will be added that are not listed here. So check out the Utilities.DataTypes namespace for more.
