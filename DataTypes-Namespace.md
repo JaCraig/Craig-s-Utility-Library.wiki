@@ -5,6 +5,7 @@ DataTypes is, well, rather large. It contains a couple hundred extension methods
 * [[Code Generation|Code Generation]]
 * [[Conversion|Conversion]]
 * [[Data Mapping|Data Mapping]]
+* [[Dynamic|Dynamic]]
 
 ## Extension Methods
 Along with the items above there are a number of extension methods (a couple hundred anyway). In order to use them simply add:
