@@ -19,9 +19,10 @@ Install-Package CraigsUtilityLibrary-Documentation
 
 ## Contributors
 For this release and previous versions, I've had a number of people help various ways. Here are some of the ones that I remember:
-* [MBDTeam](http://www.codeplex.com/site/users/view/MBDTeam) found a number of issues in 3.4 with regard to the SQL/ORM code. Thanks to him, this version is a lot simpler/better.
+* [MBDTeam](http://www.codeplex.com/site/users/view/MBDTeam) found a number of issues in 3.4 with regard to the SQL/ORM code. Thanks to him/her/them (not sure really), this version is a lot simpler/better.
 * [zerosofadown](http://www.codeplex.com/site/users/view/zerosofadown) added a Transverse extension method.
 * [MatthewSteeples](https://github.com/MatthewSteeples) added a nice Average extension method for TimeSpans.
+* [sharethl](https://www.codeplex.com/site/users/view/sharethl) for finding a bug in the validation extensions and making some suggestions for name changes for extension methods to cut down on confusion on what they were doing.
 
 If you would like to contribute, feel free to make a fork here, make your changes, and do a pull request. Some simple ways to contribute are adding external library plugins, extension methods, unit tests, and documentation. But pretty much anything/everything is appreciated.
 
