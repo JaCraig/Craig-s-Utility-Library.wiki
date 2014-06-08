@@ -227,9 +227,9 @@ PositionOf:
 
     int Result=new int[]{1,2,3,4,5,6,7,8,9}.PositionOf(6);    //This will return 5
 
-Remove:
+Except:
 
-    IEnumerable<int> Result=new int[]{1,2,3,4,5,6,7,8,9}.Remove(x=>x>6);    //This will return {1,2,3,4,5,6}
+    IEnumerable<int> Result=new int[]{1,2,3,4,5,6,7,8,9}.Except(x=>x>6);    //This will return {1,2,3,4,5,6}
 
 ToArray:
 
