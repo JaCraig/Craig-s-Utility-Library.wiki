@@ -10,7 +10,7 @@ The file formats section of the library are really just a couple of helper class
 
 They're pretty basic and more useful in low key situations. In order to use the various file formats, you would do the following:
 
-``` Utilities.IO.FileFormats.Delimited.Delimited TestObject = new Utilities.IO.FileFormats.Delimited.Delimited("Year,Make,Model,Length\r\n1997,Ford,E350,2.34\r\n2000,Mercury,Cougar,2.38");
+    Utilities.IO.FileFormats.Delimited.Delimited TestObject = new Utilities.IO.FileFormats.Delimited.Delimited("Year,Make,Model,Length\r\n1997,Ford,E350,2.34\r\n2000,Mercury,Cougar,2.38");
 
 This in turn will parse the data. Note that for the Delimited class, it will automatically attempt to detect the separator used within the content and parse it based on that. So if instead of commas, you used tabs, it should detect that and parse appropriately.
 
