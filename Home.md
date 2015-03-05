@@ -17,7 +17,7 @@ Function/class level documentation can either be generated from the code or down
 
 Install-Package CraigsUtilityLibrary-Documentation
 
-It is also available online [here](http://jacraig.github.io/Craig-s-Utility-Library/html/) and updated nightly.
+Documentation for Craig's Utility Library is also available online, [here](http://jacraig.github.io/Craig-s-Utility-Library/html/) and updated nightly. Ironman is available [here](http://jacraig.github.io/Craig-s-Utility-Library/html2/).
 
 ## Contributors
 For this release and previous versions, I've had a number of people help various ways. Here are some of the ones that I remember:
