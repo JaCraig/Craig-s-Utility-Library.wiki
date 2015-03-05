@@ -17,6 +17,8 @@ Function/class level documentation can either be generated from the code or down
 
 Install-Package CraigsUtilityLibrary-Documentation
 
+It is also available online [here](http://jacraig.github.io/Craig-s-Utility-Library/html/) and updated nightly.
+
 ## Contributors
 For this release and previous versions, I've had a number of people help various ways. Here are some of the ones that I remember:
 * [MBDTeam](http://www.codeplex.com/site/users/view/MBDTeam) found a number of issues in 3.4 with regard to the SQL/ORM code. Thanks to him/her/them (not sure really), this version is a lot simpler/better.
