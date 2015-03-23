@@ -27,5 +27,6 @@ You can download them individual from NuGet using the following commands:
 * Random: Install-Package CraigsUtilityLibrary-Random 
 * IO: Install-Package CraigsUtilityLibrary-IO 
 * IoC: Install-Package CraigsUtilityLibrary-IoC
+* Workflow: Install-Package CraigsUtilityLibrary-Workflow
 
 Up until now I've added the libraries on CodePlex but going forward this is pretty much the only distribution system. It pretty much ensures you get the latest fixes as I upload them (which is automatic based on my build server, where as the CodePlex libraries were never really updated).
