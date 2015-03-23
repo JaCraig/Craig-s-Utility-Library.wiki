@@ -9,6 +9,7 @@ Upgrading to 3.4 to 4.0 is not always a simple task depending on which portions 
 * [[Random|Random Namespace]]
 * [[Validation|Validation Namespace]]
 * [[Web|Web Namespace]]
+* [[Workflow|Workflow Namespace]]
 
 You can download them individual from NuGet using the following commands:
 
